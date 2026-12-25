@@ -585,6 +585,8 @@
 
     let pointerX = 0;
     let pointerY = 0;
+    let smoothPX = 0;
+    let smoothPY = 0;
     window.addEventListener("pointermove", e => {
       pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
       pointerY = -(e.clientY / window.innerHeight - 0.5) * 2;
@@ -606,9 +608,11 @@
       dorsalMat.uniforms.uTime.value = t;
       pecMat.uniforms.uTime.value = t;
 
-      // カーソル非連動：時間だけで決まる一定の回遊軌道
-      const orbitX = Math.cos(t * 0.22) * 2.4;
-      const orbitY = Math.sin(t * 0.37) * 0.95;
+      // カーソルへの追従は補間してなめらかに（直接足すとカクッとなるため）
+      smoothPX += (pointerX - smoothPX) * 0.06;
+      smoothPY += (pointerY - smoothPY) * 0.06;
+      const orbitX = Math.cos(t * 0.22) * 2.4 + smoothPX * 0.7;
+      const orbitY = Math.sin(t * 0.37) * 0.95 + smoothPY * 0.55;
       const orbitZ = Math.sin(t * 0.22) * 1.1;
 
       const dx = -Math.sin(t * 0.22) * 2.4 * 0.22;
