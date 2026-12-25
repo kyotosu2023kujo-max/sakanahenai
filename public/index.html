@@ -548,13 +548,20 @@
       // カーソルへの追従は補間してなめらかに（直接足すとカクッとなるため）
       smoothPX += (pointerX - smoothPX) * 0.06;
       smoothPY += (pointerY - smoothPY) * 0.06;
-      const orbitX = Math.cos(t * 0.22) * 2.4 + smoothPX * 0.7;
-      const orbitY = Math.sin(t * 0.37) * 0.95 + smoothPY * 0.55;
-      const orbitZ = Math.sin(t * 0.22) * 1.1;
 
-      const dx = -Math.sin(t * 0.22) * 2.4 * 0.22;
-      const dy = Math.cos(t * 0.37) * 0.95 * 0.37;
-      const dz = Math.cos(t * 0.22) * 1.1 * 0.22;
+      // 画面内に収まるよう、見える範囲から回遊の幅を決める（狭い画面では小さく）
+      const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+      const halfW = halfH * camera.aspect;
+      const ax = Math.max(0.5, Math.min(2.2, halfW * 0.5));
+      const ay = Math.max(0.3, Math.min(0.85, halfH * 0.3));
+      const az = 0.9;
+      const orbitX = Math.cos(t * 0.22) * ax + smoothPX * Math.min(0.6, ax * 0.5);
+      const orbitY = Math.sin(t * 0.37) * ay + smoothPY * Math.min(0.45, ay * 0.5);
+      const orbitZ = Math.sin(t * 0.22) * az;
+
+      const dx = -Math.sin(t * 0.22) * ax * 0.22;
+      const dy = Math.cos(t * 0.37) * ay * 0.37;
+      const dz = Math.cos(t * 0.22) * az * 0.22;
 
       bettaGroup.position.set(orbitX, orbitY, orbitZ);
       const heading = Math.atan2(-dz, dx);
