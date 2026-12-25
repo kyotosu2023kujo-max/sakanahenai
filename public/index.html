@@ -79,23 +79,6 @@
 
     .top-link:hover { color: var(--text); }
 
-    .ghost-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      padding: 0.32rem 0.75rem;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .ghost-btn:hover, .ghost-btn.active {
-      color: var(--text);
-      border-color: var(--line-hover);
-    }
-
     header.hero {
       position: relative;
       z-index: 1;
@@ -192,14 +175,6 @@
       transition: background 0.3s ease;
     }
 
-    body.abyss-glow .frame-inner.invertible {
-      background: #060b14;
-    }
-
-    body.abyss-glow .frame-inner.invertible img {
-      filter: invert(1) hue-rotate(180deg) contrast(1.12);
-    }
-
     .frame-inner img {
       width: 94%;
       height: 94%;
@@ -249,14 +224,6 @@
       border-radius: 6px;
     }
 
-    body.abyss-glow .modal-stage.invertible {
-      background: #060b14;
-    }
-
-    body.abyss-glow .modal-stage.invertible img {
-      filter: invert(1) hue-rotate(180deg) contrast(1.12);
-    }
-
     .modal-stage img {
       max-width: 86vw;
       max-height: 75vh;
@@ -298,8 +265,6 @@
   <div class="top-actions">
     <a href="#illustrations" class="top-link" id="nav-ill">1day1Betta</a>
     <a href="#sculptures" class="top-link" id="nav-scu">Sculptures</a>
-    <button class="ghost-btn" id="glow-btn" onclick="toggleGlow()">照明: 原画マット</button>
-    <button class="ghost-btn" onclick="toggleLang()">EN / JP</button>
   </div>
 </nav>
 
@@ -319,43 +284,43 @@
 <main>
   <h2 class="section-head" id="illustrations">#1day1Betta</h2>
   <div class="grid">
-    <div class="card" onclick="openModal(this, true)">
-      <div class="frame-inner invertible"><img src="images/day1.png" alt="Day 1 Betta"></div>
+    <div class="card" onclick="openModal(this)">
+      <div class="frame-inner"><img src="images/day1.png" alt="Day 1 Betta"></div>
       <div class="card-info">
         <div class="day">DAY 01</div>
         <div class="title">Wild Betta — Pen Sketch</div>
       </div>
     </div>
-    <div class="card" onclick="openModal(this, true)">
-      <div class="frame-inner invertible"><img src="images/day2.png" alt="Day 2 Betta"></div>
+    <div class="card" onclick="openModal(this)">
+      <div class="frame-inner"><img src="images/day2.png" alt="Day 2 Betta"></div>
       <div class="card-info">
         <div class="day">DAY 02</div>
         <div class="title">Halfmoon Betta — Side Profile</div>
       </div>
     </div>
-    <div class="card" onclick="openModal(this, true)">
-      <div class="frame-inner invertible"><img src="images/day3.png" alt="Day 3 Betta"></div>
+    <div class="card" onclick="openModal(this)">
+      <div class="frame-inner"><img src="images/day3.png" alt="Day 3 Betta"></div>
       <div class="card-info">
         <div class="day">DAY 03</div>
         <div class="title">Veiltail Betta — Rising</div>
       </div>
     </div>
-    <div class="card" onclick="openModal(this, true)">
-      <div class="frame-inner invertible"><img src="images/day4.png" alt="Day 4 Betta"></div>
+    <div class="card" onclick="openModal(this)">
+      <div class="frame-inner"><img src="images/day4.png" alt="Day 4 Betta"></div>
       <div class="card-info">
         <div class="day">DAY 04</div>
         <div class="title">Ink Wash Style — Sumi-e</div>
       </div>
     </div>
-    <div class="card" onclick="openModal(this, true)">
-      <div class="frame-inner invertible"><img src="images/day5.png" alt="Day 5 Betta"></div>
+    <div class="card" onclick="openModal(this)">
+      <div class="frame-inner"><img src="images/day5.png" alt="Day 5 Betta"></div>
       <div class="card-info">
         <div class="day">DAY 05</div>
         <div class="title">Black &amp; Cobalt Study</div>
       </div>
     </div>
-    <div class="card" onclick="openModal(this, true)">
-      <div class="frame-inner invertible"><img src="images/day6.png" alt="Day 6 Betta"></div>
+    <div class="card" onclick="openModal(this)">
+      <div class="frame-inner"><img src="images/day6.png" alt="Day 6 Betta"></div>
       <div class="card-info">
         <div class="day">DAY 06</div>
         <div class="title">Iridescent Blue Wild Betta</div>
@@ -365,14 +330,14 @@
 
   <h2 class="section-head" id="sculptures">Sculptures</h2>
   <div class="grid">
-    <div class="card" onclick="openModal(this, false)">
+    <div class="card" onclick="openModal(this)">
       <div class="frame-inner"><img src="images/lionfish.jpg" alt="ミノカサゴ"></div>
       <div class="card-info">
         <div class="day">SCULPTURE</div>
         <div class="title">ミノカサゴ / Lionfish</div>
       </div>
     </div>
-    <div class="card" onclick="openModal(this, false)">
+    <div class="card" onclick="openModal(this)">
       <div class="frame-inner"><img src="images/demekin.jpg" alt="クロデメキン"></div>
       <div class="card-info">
         <div class="day">SCULPTURE</div>
@@ -395,41 +360,13 @@
 
 <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script>
-  let lang = "ja";
-
-  function openModal(card, isInvertible) {
+  function openModal(card) {
     const src = card.querySelector("img").src;
     const title = card.querySelector(".title").textContent;
     const day = card.querySelector(".day").textContent;
-    const stage = document.getElementById("modal-stage");
-    stage.className = "modal-stage" + (isInvertible ? " invertible" : "");
     document.getElementById("modal-img").src = src;
     document.getElementById("modal-caption").textContent = `${day} — ${title}`;
     document.getElementById("modal").classList.add("active");
-  }
-
-  function toggleGlow() {
-    document.body.classList.toggle("abyss-glow");
-    const isGlow = document.body.classList.contains("abyss-glow");
-    const btn = document.getElementById("glow-btn");
-    btn.classList.toggle("active", isGlow);
-    btn.textContent = isGlow
-      ? (lang === "ja" ? "照明: 深海発光" : "Light: Abyss")
-      : (lang === "ja" ? "照明: 原画マット" : "Light: Matte");
-  }
-
-  function toggleLang() {
-    lang = lang === "ja" ? "en" : "ja";
-    document.getElementById("hero-title").textContent = lang === "ja"
-      ? "魚偏愛 〜ベタなベタ、時々ミノカサゴ〜"
-      : "GYOHENAI — Bettas & Lionfish";
-    document.getElementById("hero-bio").textContent = lang === "ja"
-      ? "ヒレの膜の重なりや輪郭の揺れに惹かれて描いた日々のベタと、すけるくんや樹脂粘土で作った立体物の置き場。"
-      : "Daily bettas drawn for the overlap of fins and contours, alongside translucent clay and resin sculptures.";
-    const isGlow = document.body.classList.contains("abyss-glow");
-    document.getElementById("glow-btn").textContent = isGlow
-      ? (lang === "ja" ? "照明: 深海発光" : "Light: Abyss")
-      : (lang === "ja" ? "照明: 原画マット" : "Light: Matte");
   }
 
   // Three.js 背景: ヒレが波打ちながら泳ぐ3Dベタ
